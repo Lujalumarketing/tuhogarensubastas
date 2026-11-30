@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tu taller · Tu Hogar en Subastas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<!-- BORRADOR LOCAL · Redactado con ayuda de IA (Claude) y revisado por Javier. No publicado. -->
+<header class="envoltura marca">🏠 Tu Hogar <span>en Subastas</span></header>
+
+<section class="envoltura" style="padding-top:12px">
+  <h1>¡Ya está<span id="saludo"></span>! Aquí tienes tu taller</h1>
+  <p class="subtitulo">Taller grabado · 15 minutos. Ponte unos auriculares y míralo hasta el final: <b>al terminar te espera tu regalo</b>, el checklist «No pujes sin esto».</p>
+
+  <div class="video-marco" id="marco-video">
+    <div id="reproductor"></div>
+    <div id="aviso-video"><b>Aquí irá el vídeo de YouTube (oculto)</b><br><span class="nota" style="color:#94a3b8">Pendiente del enlace cuando YouTube desbloquee la cuenta.</span><br><button type="button" class="nota" id="simular" style="margin-top:10px;background:none;border:1px dashed #94a3b8;color:#cbd5e1;border-radius:6px;padding:4px 10px;cursor:pointer">(Borrador) Simular el final del vídeo</button></div>
+  </div>
+
+  <div class="tarjeta regalo" id="regalo" hidden style="margin-bottom:20px;border-color:#a78bfa;background:#f5f3ff">
+    <img src="img/Portada_NO_PUJES_SIN_ESTO.png" alt="Portada del checklist No pujes sin esto">
+    <div>
+      <h3>🎁 ¡Lo has visto hasta el final! Aquí tienes tu regalo</h3>
+      <p>El checklist <b>«No pujes sin esto»</b>: las comprobaciones que yo habría querido tener delante la primera vez que miré una subasta.</p>
+      <a class="boton" href="https://www.tuhogarensubasta.com/regalo" target="_blank" rel="noopener">Descargar mi checklist</a>
+    </div>
+  </div>
+
+  <div class="tarjeta">
+    <h2>¿Y ahora qué?</h2>
+    <p>Si crees que las subastas pueden ser un camino para tu hogar, hablemos 20 minutos. Me cuentas tu situación y te digo con sinceridad si mi formación encaja contigo. Si no encaja, te lo diré.</p>
+    <a class="boton" href="https://docs.google.com/forms/d/e/1FAIpQLSfxPqit2Gn9HBQN4_tecwkI2VyzFAJX3P04ZXtS3rV5Oc13hw/viewform" target="_blank" rel="noopener">Reservar mi llamada gratuita</a>
+    <p class="nota">Antes te haré unas preguntas cortas (menos de 2 minutos) para preparar la llamada.</p>
+  </div>
+
+  <p class="nota" id="pista-regalo">🎁 Tu regalo aparecerá aquí cuando termines el taller.</p>
+  <p class="nota">Te he enviado también el enlace del taller a tu email para que puedas verlo cuando quieras.</p>
+</section>
+
+<footer class="envoltura">
+  <a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Política de privacidad</a><a href="cookies.html">Política de cookies</a>
+  <p>Contenido educativo. No constituye asesoramiento jurídico, financiero ni recomendación de puja.</p>
+</footer>
+
+<script>
+  try { const n = sessionStorage.getItem('nombre'); if (n) document.getElementById('saludo').textContent = ', ' + n; } catch (_) {}
+
+  // ID del vídeo de YouTube (oculto). Cuando lo tengas, ponlo aquí, p. ej. 'dQw4w9WgXcQ'.
+  const VIDEO_ID = 'JY9SNUzH7us';
+
+  // Muestra el regalo (y lo recuerda en este navegador por si vuelve a entrar).
+  function mostrarRegalo() {
+    const r = document.getElementById('regalo');
+    if (!r.hidden) return;
+    r.hidden = false;
+    document.getElementById('pista-regalo').hidden = true;
+    r.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    try { localStorage.setItem('regalo_visto', '1'); } catch (_) {}
+  }
+  try { if (localStorage.getItem('regalo_visto') === '1') { document.getElementById('regalo').hidden = false; document.getElementById('pista-regalo').hidden = true; } } catch (_) {}
+
+  if (VIDEO_ID) {
+    document.getElementById('aviso-video').remove();
+    const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+    let timer;
+    window.onYouTubeIframeAPIReady = () => {
+      const player = new YT.Player('reproductor', {
+        host: 'https://www.youtube-nocookie.com', videoId: VIDEO_ID, width: '100%', height: '100%',
+        playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
+        events: { onStateChange: e => {
+          if (e.data === YT.PlayerState.ENDED) mostrarRegalo();
+          // También al llegar al 97 % (por si cierra justo antes del final).
+          clearInterval(timer);
+          if (e.data === YT.PlayerState.PLAYING) timer = setInterval(() => { const d = player.getDuration(); if (d && player.getCurrentTime() / d >= 0.97) { clearInterval(timer); mostrarRegalo(); } }, 2000);
+        } }
+      });
+    };
+  } else {
+    document.getElementById('simular').addEventListener('click', mostrarRegalo);
+  }
+</script>
+</body>
+</html>
