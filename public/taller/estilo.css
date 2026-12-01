@@ -173,3 +173,13 @@ input[aria-invalid=true]{border-color:#B91C1C}
 /* Aparición suave */
 @media (prefers-reduced-motion:no-preference){.aparece{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}.aparece.visto{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.boton,.cta-fijo{transition:none}}
+
+/* v2.1 · cifra de la calculadora, foto de Javier */
+.resultado-calc{background:var(--marino);color:#D6DEE8;border-radius:12px;padding:22px 16px;margin:18px 0 6px}
+.resultado-calc .cifra-calc{display:block;font:700 clamp(44px,11vw,64px)/1.05 "Playfair Display",Georgia,serif;color:var(--dorado);margin-bottom:6px;letter-spacing:-.01em}
+.resultado-calc .cifra-calc.late{animation:late .5s ease}
+@keyframes late{from{transform:scale(.92);opacity:.4}to{transform:none;opacity:1}}
+.historia img.foto-javier{object-position:50% 25%}
+.autor-heroe{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:14px;color:var(--suave)}
+.autor-heroe img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--dorado)}
+.autor-heroe b{display:block;color:var(--titulo);font-size:15px}

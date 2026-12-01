@@ -33,6 +33,7 @@
       <p class="subtitulo">Aprende dónde encontrar viviendas fuera del mercado tradicional, qué riesgos revisar antes de pujar y cómo dar tus primeros pasos con más seguridad.</p>
       <button class="boton abrir-form" data-origen="hero">Quiero acceder al taller gratuito</button>
       <ul class="sin-friccion"><li>100 % gratuito</li><li>Sin experiencia previa</li><li>Online, cuando quieras</li></ul>
+      <div class="autor-heroe"><img src="img/javier.webp" alt="" width="48" height="48"><span><b>Javier Martínez</b>Fundador de Tu Hogar en Subastas</span></div>
     </div>
     <figure class="heroe-foto">
       <img src="img/casa.jpg" alt="Salón de la vivienda que Javier consiguió en una subasta pública" width="800" height="1000" fetchpriority="high">
@@ -76,10 +77,10 @@
     </div>
     <h3 style="margin-top:34px">Qué aprenderás en el taller</h3>
     <ul class="aprendes">
-      <li data-n="1"><b>Dónde están las subastas</b>Cómo encontrar viviendas en el portal oficial, sin perderte.</li>
+      <li data-n="1"><b>Qué es una subasta pública</b>Dónde se publican y por qué cualquier persona puede participar.</li>
       <li data-n="2"><b>Cómo reconocer una que merece la pena mirar</b>Qué cifras comparar y cuáles no te deben deslumbrar.</li>
       <li data-n="3"><b>Los errores que más caros salen</b>Los fallos típicos de quien empieza, y cómo evitarlos.</li>
-      <li data-n="4"><b>Los riesgos que debes revisar</b>Cargas, deudas y ocupación, explicados sin tecnicismos.</li>
+      <li data-n="4"><b>Cargas y deudas</b>Cómo saber si pagarías algo más que tu puja, explicado sin tecnicismos.</li>
       <li data-n="5"><b>Cómo empezar sin experiencia</b>Las 4 claves de mi método BADD: Buscar, Analizar, Descartar y Decidir.</li>
       <li data-n="6"><b>Qué saber antes de tu primera puja</b>Y cuándo conviene pedir ayuda a un profesional.</li>
     </ul>
@@ -107,9 +108,8 @@
 <section>
   <div class="envoltura historia aparece">
     <figure>
-      <img src="img/casa.jpg" alt="Interior de la vivienda de Javier" loading="lazy" width="800" height="1000">
-      <figcaption>Mi casa, conseguida en una subasta pública.</figcaption>
-      <p class="pendiente">Pendiente: foto cercana de Javier (sustituirá a esta imagen).</p>
+      <img src="img/javier.webp" alt="Javier Martínez, fundador de Tu Hogar en Subastas" loading="lazy" width="1536" height="1024" class="foto-javier">
+      <figcaption>Javier Martínez · Fundador de Tu Hogar en Subastas</figcaption>
     </figure>
     <div>
       <div class="antetitulo">Quién te lo cuenta</div>
@@ -258,7 +258,7 @@
     const a = parseFloat(document.getElementById('alquiler').value), y = parseFloat(document.getElementById('anios').value);
     const r = document.getElementById('resultado-calc');
     if (!(a > 0) || !(y > 0)) { r.textContent = 'Escribe tus números y verás el resultado.'; return; }
-    r.innerHTML = '<b>' + fmt(a * 12 * y) + ' €</b>de alquiler en ' + fmt(y) + (y === 1 ? ' año' : ' años') + ', por una casa que no es tuya.';
+    r.innerHTML = '<span class="cifra-calc">' + fmt(a * 12 * y) + ' €</span>de alquiler en ' + fmt(y) + (y === 1 ? ' año' : ' años') + ', por una casa que no es tuya.';
   }
   ['alquiler', 'anios'].forEach(id => document.getElementById(id).addEventListener('input', calcular));
 
