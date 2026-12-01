@@ -183,3 +183,7 @@ input[aria-invalid=true]{border-color:#B91C1C}
 .autor-heroe{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:14px;color:var(--suave)}
 .autor-heroe img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--dorado)}
 .autor-heroe b{display:block;color:var(--titulo);font-size:15px}
+.app-destacada{background:var(--marino);color:#D6DEE8;border-radius:14px;padding:24px 22px;margin:0 0 30px;border-left:4px solid var(--dorado)}
+.app-destacada h3{color:#fff;margin-bottom:8px}
+.app-destacada p{margin:0;font-size:16px}
+.app-destacada .etq{display:inline-block;font:600 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dorado);margin-bottom:8px}
