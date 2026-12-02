@@ -194,3 +194,9 @@ input[aria-invalid=true]{border-color:#B91C1C}
 .para-quien .no-caja{background:var(--gris);border-radius:14px;padding:22px 24px;align-self:start}
 .para-quien .no-caja li{border-bottom-color:#DCE2E8}
 @media (max-width:700px){.para-quien{gap:28px}}
+/* Movimiento suave de los botones del taller (respira cada pocos segundos) */
+@media (prefers-reduced-motion:no-preference){
+  .boton.abrir-form{animation:respira 3.2s ease-in-out infinite}
+  .boton.abrir-form:hover{animation:none}
+  @keyframes respira{0%,100%{transform:scale(1);box-shadow:0 6px 18px rgba(198,161,91,.28)}50%{transform:scale(1.035);box-shadow:0 10px 30px rgba(198,161,91,.5)}}
+}
