@@ -208,3 +208,9 @@ input[aria-invalid=true]{border-color:#B91C1C}
 .paso-camino.destacado{border:2px solid var(--dorado);background:#FFFCF5}
 .flecha-camino{align-self:center;font-size:26px;color:var(--dorado)}
 @media (max-width:820px){.camino{grid-template-columns:1fr}.flecha-camino{transform:rotate(90deg);justify-self:center;line-height:1}}
+/* Logo de Tu Hogar en Subastas en la cabecera */
+.marca{font:800 17px/1.1 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#353B57;gap:12px}
+.marca span{color:#D4A537}
+.marca::before{width:56px;height:42px;background:url("img/logo-simbolo.png") center/contain no-repeat;-webkit-mask:none;mask:none}
+@media (max-width:400px){.marca{font-size:15px}.marca::before{width:48px;height:36px}}
+.marca{gap:0}.marca::before{margin-right:12px}.marca span{margin-left:.35em}
