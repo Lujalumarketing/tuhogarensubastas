@@ -53,16 +53,18 @@
       <div class="dolor"><b>Una hipoteca de 30 años</b>parece la única salida, y aun así no llegas.</div>
       <div class="dolor"><b>Ahorras cada mes</b>y la vivienda sube más rápido que tus ahorros.</div>
     </div>
-    <p>Haz la cuenta con tus números. No se guarda nada: se calcula solo en tu pantalla.</p>
+    <h3 class="titulo-calc">Tu coste de inacción</h3>
+    <p>El dinero que estás perdiendo por no haber comprado tu casa en subasta hasta hoy. Haz la cuenta con tus números: no se guarda nada, se calcula solo en tu pantalla.</p>
     <div class="calculadora">
       <div class="campos-calc">
         <label>Alquiler al mes (€)<input id="alquiler" type="number" inputmode="numeric" min="0" step="10" placeholder="Ej.: 750"></label>
-        <label>Años que llevas o seguirás así<input id="anios" type="number" inputmode="numeric" min="0" max="50" step="1" placeholder="Ej.: 5"></label>
+        <label>Años que llevas de alquiler<input id="anios" type="number" inputmode="numeric" min="0" max="50" step="1" placeholder="Ej.: 5"></label>
       </div>
       <p id="resultado-calc" class="resultado-calc" aria-live="polite">Escribe tus números y verás el resultado.</p>
       <p class="nota">Solo cuenta el alquiler, sin subidas ni mudanzas.</p>
     </div>
-    <p class="frase-grande">¿Cómo quieres que sean tus próximos cinco años?</p>
+    <p class="frase-grande">¿Quieres seguir perdiendo más dinero?</p>
+    <button class="boton abrir-form" data-origen="calculadora">Quiero acceder al taller gratuito</button>
   </div>
 </section>
 
@@ -164,7 +166,7 @@
         <li>Has oído hablar de subastas, pero te dan miedo las cargas, las deudas o la ocupación.</li>
         <li>Crees que esto es solo para abogados o inversores y quieres comprobar si es para ti.</li>
       </ul>
-      <div>
+      <div class="no-caja">
         <h3>No es para ti si…</h3>
         <ul class="no">
           <li>Buscas hacerte rico rápido.</li>
@@ -263,7 +265,7 @@
     const a = parseFloat(document.getElementById('alquiler').value), y = parseFloat(document.getElementById('anios').value);
     const r = document.getElementById('resultado-calc');
     if (!(a > 0) || !(y > 0)) { r.textContent = 'Escribe tus números y verás el resultado.'; return; }
-    r.innerHTML = '<span class="cifra-calc">' + fmt(a * 12 * y) + ' €</span>de alquiler en ' + fmt(y) + (y === 1 ? ' año' : ' años') + ', por una casa que no es tuya.';
+    r.innerHTML = '<span class="cifra-calc">' + fmt(a * 12 * y) + ' €</span>perdidos en alquiler en ' + fmt(y) + (y === 1 ? ' año' : ' años') + ' por no haber comprado tu casa en subasta.';
   }
   ['alquiler', 'anios'].forEach(id => document.getElementById(id).addEventListener('input', calcular));
 
