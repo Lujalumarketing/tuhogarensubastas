@@ -241,16 +241,17 @@
     <label for="email">Email</label>
     <input id="email" name="EMAIL" type="email" autocomplete="email" inputmode="email" placeholder="tu@email.com" required>
     <p class="error" id="error-email" hidden>Revisa tu email: parece que falta algo.</p>
-    <label for="whatsapp">WhatsApp <small>(opcional)</small></label>
+    <label for="whatsapp">WhatsApp</label>
     <div class="telefono">
       <select id="prefijo" aria-label="Prefijo del país">
         <option value="+34" selected>🇪🇸 +34</option><option value="+351">🇵🇹 +351</option><option value="+33">🇫🇷 +33</option><option value="+49">🇩🇪 +49</option><option value="+44">🇬🇧 +44</option><option value="+39">🇮🇹 +39</option><option value="+41">🇨🇭 +41</option><option value="+52">🇲🇽 +52</option><option value="+54">🇦🇷 +54</option><option value="+57">🇨🇴 +57</option>
       </select>
-      <input id="whatsapp" name="SMS" type="tel" autocomplete="tel-national" placeholder="600 000 000">
+      <input id="whatsapp" name="SMS" type="tel" autocomplete="tel-national" placeholder="600 000 000" required>
     </div>
+    <p class="error" id="error-whatsapp" hidden>Escribe tu número de WhatsApp (solo cifras).</p>
     <label class="casilla"><input type="checkbox" id="privacidad" name="PRIVACIDAD" required> <span>He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span></label>
     <p class="error" id="error-privacidad" hidden>Necesito que aceptes la política de privacidad para enviarte el taller.</p>
-    <label class="casilla"><input type="checkbox" name="OPT_IN"> <span>Quiero recibir novedades y ofertas de Tu Hogar en Subastas por email o WhatsApp. (Opcional)</span></label>
+    <label class="casilla"><input type="checkbox" name="OPT_IN"> <span>Quiero recibir gratis más formación para conseguir mi hogar en subasta, y también novedades y ofertas de Tu Hogar en Subastas, por email o WhatsApp. (Opcional)</span></label>
     <!-- Origen de la visita (UTM). Se rellenan solos; irán a Brevo cuando se conecte. -->
     <input type="hidden" name="UTM_SOURCE"><input type="hidden" name="UTM_MEDIUM"><input type="hidden" name="UTM_CAMPAIGN"><input type="hidden" name="UTM_CONTENT">
     <button class="boton boton-ancho" type="submit">Ver el taller ahora</button>
@@ -303,14 +304,40 @@
   // Validación sencilla, con mensajes en español.
   const form = document.getElementById('registro');
   const marca = (id, ok) => { document.getElementById('error-' + id).hidden = ok; const c = document.getElementById(id); if (c) c.setAttribute('aria-invalid', ok ? 'false' : 'true'); return ok; };
-  form.addEventListener('submit', e => {
+  // Formularios de Brevo: 1 = solo lista «Mini-taller»; 2 = también «Mini-taller novedades» (casilla marcada).
+  const BREVO = {
+    todos: 'https://1f91efac.sibforms.com/serve/MUIFAHQBVvkka7qONOuzRkEvDAL9IeV4yFs1-qyfa1tL99Yu-Zp5ICyF32m8sLy1zlJyD-vvq5qYVX8J7tKlI38MCI_Rv7xLj-MoyJs5rtYZk7f3ZhomMFlaH8-hJTtjd1a3FyGPvVvbRogrzHh37e2_luzVkGWwgQTBRCxvCvVm0ycDJtOFp_ZaTm9KX833XxHoEceivAiji4B8BA==',
+    novedades: 'https://1f91efac.sibforms.com/serve/MUIFAFXHZ8f7KP438To17c2duRcgQ5Sa1lYCk7E4xCGZu6fvVGa5cwrqyNfk6P176HBKcWtdN-0dXHuiGBW_VVB6gTcQCyyotVMKPTxAGpbKiPJRiSzx75Zs01PekUCOTeFaZg3v_d_qKxKSQ-cOQfW7c89wIYJsNXlrVOmiakYze18qhcdLFvPFvTBuQ2o9L_jIhmSlu-zu53u6Cg=='
+  };
+  let enviando = false;
+  form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (enviando) return;
     const nombre = document.getElementById('nombre').value.trim();
     const email = document.getElementById('email').value.trim();
-    const ok = [marca('nombre', nombre.length > 1), marca('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)), marca('privacidad', document.getElementById('privacidad').checked)].every(Boolean);
+    const tel = document.getElementById('whatsapp').value.replace(/[\s().-]/g, '');
+    const ok = [marca('nombre', nombre.length > 1), marca('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)), marca('whatsapp', /^\d{6,14}$/.test(tel)), marca('privacidad', document.getElementById('privacidad').checked)].every(Boolean);
     if (!ok) { form.querySelector('[aria-invalid=true]')?.focus(); return; }
-    // BORRADOR: en la versión real el envío va a Brevo y Brevo redirige a la página del vídeo.
-    // Aquí irá el evento de conversión (Lead) cuando haya píxel y consentimiento: solo tras el envío correcto.
+    enviando = true;
+    const boton = form.querySelector('[type=submit]'); boton.disabled = true; boton.textContent = 'Un momento…';
+    // Brevo pide el móvil con prefijo y sin «+» ni ceros delante (ej.: 34600000000).
+    const prefijo = document.getElementById('prefijo').value.replace('+', '');
+    const datos = new FormData();
+    datos.append('NOMBRE', nombre);
+    datos.append('EMAIL', email);
+    datos.append('SMS', prefijo + tel.replace(/^0+/, ''));
+    datos.append('email_address_check', '');
+    datos.append('locale', 'es');
+    const destino = form.OPT_IN.checked ? BREVO.novedades : BREVO.todos;
+    try {
+      const r = await fetch(destino + '?isAjax=1', { method: 'POST', body: datos });
+      const j = await r.json().catch(() => ({}));
+      if (j && j.success === false) console.warn('Brevo no aceptó el registro', j);
+    } catch (_) {
+      // Si el navegador bloquea la respuesta, se envía igualmente sin leerla.
+      try { await fetch(destino, { method: 'POST', body: datos, mode: 'no-cors' }); } catch (__) {}
+    }
+    // Aquí irá el evento de conversión (Lead) cuando haya píxel y consentimiento: solo tras el envío.
     try { sessionStorage.setItem('nombre', nombre.split(' ')[0]); } catch (_) {}
     location.href = 'taller-video.html';
   });
