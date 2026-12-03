@@ -5,6 +5,11 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/taller",
+      "destination": "/taller/",
+      "permanent": false
+    },
+    {
       "source": "/llamada",
       "destination": "https://calendar.app.google/31kqq7mstaSRPbfR7",
       "permanent": false
