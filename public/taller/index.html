@@ -32,7 +32,6 @@
       <div class="antetitulo">Taller gratuito online · 15 minutos</div>
       <h1>Descubre cómo conseguir <span class="resalte">tu propia vivienda</span> a través de subastas públicas, aunque empieces desde cero</h1>
       <p class="subtitulo">Aprende dónde encontrar viviendas fuera del mercado tradicional, qué riesgos revisar antes de pujar y cómo dar tus primeros pasos con más seguridad.</p>
-      <button class="boton abrir-form" data-origen="hero">Quiero acceder al taller gratuito</button>
       <ul class="sin-friccion"><li>100 % gratuito</li><li>Sin experiencia previa</li><li>Online, cuando quieras</li></ul>
       <div class="autor-heroe"><img src="img/javier.webp" alt="" width="48" height="48"><span><b>Javier Martínez</b>Fundador de Tu Hogar en Subastas</span></div>
     </div>
@@ -290,12 +289,12 @@
   }
   ['alquiler', 'anios'].forEach(id => document.getElementById(id).addEventListener('input', calcular));
 
-  // Botón fijo en móvil: aparece al pasar el hero y se oculta en el cierre.
+  // Botón fijo en móvil: aparece al llegar al botón de la calculadora y se oculta en el cierre.
   const fijo = document.getElementById('cta-fijo');
   if ('IntersectionObserver' in window) {
-    let heroVisible = true, cierreVisible = false;
-    const pinta = () => { const on = !heroVisible && !cierreVisible; fijo.classList.toggle('visible', on); fijo.setAttribute('aria-hidden', on ? 'false' : 'true'); fijo.querySelector('button').tabIndex = on ? 0 : -1; };
-    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; pinta(); }).observe(document.querySelector('.heroe .boton'));
+    let pasadoCalc = false, cierreVisible = false;
+    const pinta = () => { const on = pasadoCalc && !cierreVisible; fijo.classList.toggle('visible', on); fijo.setAttribute('aria-hidden', on ? 'false' : 'true'); fijo.querySelector('button').tabIndex = on ? 0 : -1; };
+    new IntersectionObserver(([e]) => { pasadoCalc = e.isIntersecting || e.boundingClientRect.top < 0; pinta(); }).observe(document.querySelector('[data-origen="calculadora"]'));
     new IntersectionObserver(([e]) => { cierreVisible = e.isIntersecting; pinta(); }).observe(document.getElementById('cierre'));
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
     document.querySelectorAll('.aparece').forEach(el => io.observe(el));
