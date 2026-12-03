@@ -51,9 +51,9 @@
 
 <script>
   try { const n = sessionStorage.getItem('nombre'); if (n) document.getElementById('saludo').textContent = ', ' + n; } catch (_) {}
-  // Si usó la calculadora de la landing, le recordamos su propia cifra (solo está en su navegador).
+  // Si usó la calculadora de la landing, le recordamos su propia cifra (guardada solo en su navegador, también si vuelve otro día desde el email).
   try {
-    const c = JSON.parse(sessionStorage.getItem('calc') || 'null');
+    const c = JSON.parse(localStorage.getItem('calc') || 'null');
     if (c && c.total > 0 && c.mes > 0) {
       const f = v => Math.round(v).toLocaleString('es-ES');
       document.getElementById('dolor-llamada').innerHTML = 'Según tu cálculo, ya has pagado <b>' + f(c.total) + ' €</b> de alquiler por una casa que nunca será tuya. Y cada mes que esperas son <b>' + f(c.mes) + ' € más</b>.';
