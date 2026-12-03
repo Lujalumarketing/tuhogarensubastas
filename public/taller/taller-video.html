@@ -32,8 +32,9 @@
   </div>
 
   <div class="tarjeta">
-    <h2>¿Y ahora qué?</h2>
-    <p>Si crees que las subastas pueden ser un camino para tu hogar, hablemos 20 minutos. Me cuentas tu situación y te digo con sinceridad si mi formación encaja contigo. Si no encaja, te lo diré.</p>
+    <h2>¿Cuántos meses más vas a seguir así?</h2>
+    <p class="dolor-llamada" id="dolor-llamada">Cada mes que pasa sigues pagando un alquiler por una casa que nunca será tuya, mientras los precios siguen subiendo.</p>
+    <p>Yo también lo viví, y lo que me cambió fue dejar de mirar portales y empezar a mirar subastas con un método. <b>En 20 minutos vemos tu caso:</b> con qué cuentas, qué te frena y si las subastas pueden ser tu camino. Si no encaja contigo, te lo diré.</p>
     <a class="boton" href="https://docs.google.com/forms/d/e/1FAIpQLSfxPqit2Gn9HBQN4_tecwkI2VyzFAJX3P04ZXtS3rV5Oc13hw/viewform" target="_blank" rel="noopener">Reservar mi llamada gratuita</a>
     <p class="nota">Antes te haré unas preguntas cortas (menos de 2 minutos) para preparar la llamada.</p>
     <p class="nota">📩 Al reservar te llega un email con la confirmación y el enlace de Google Meet. Si no lo ves en unos minutos, mira en <b>spam</b> o <b>promociones</b>.</p>
@@ -50,6 +51,14 @@
 
 <script>
   try { const n = sessionStorage.getItem('nombre'); if (n) document.getElementById('saludo').textContent = ', ' + n; } catch (_) {}
+  // Si usó la calculadora de la landing, le recordamos su propia cifra (solo está en su navegador).
+  try {
+    const c = JSON.parse(sessionStorage.getItem('calc') || 'null');
+    if (c && c.total > 0 && c.mes > 0) {
+      const f = v => Math.round(v).toLocaleString('es-ES');
+      document.getElementById('dolor-llamada').innerHTML = 'Según tu cálculo, ya has pagado <b>' + f(c.total) + ' €</b> de alquiler por una casa que nunca será tuya. Y cada mes que esperas son <b>' + f(c.mes) + ' € más</b>.';
+    }
+  } catch (_) {}
 
   // ID del vídeo de YouTube (oculto). Cuando lo tengas, ponlo aquí, p. ej. 'dQw4w9WgXcQ'.
   const VIDEO_ID = 'JY9SNUzH7us';
