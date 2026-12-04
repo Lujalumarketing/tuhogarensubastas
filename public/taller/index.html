@@ -54,7 +54,7 @@
       <div class="dolor"><b>Ahorras cada mes</b>y la vivienda sube más rápido que tus ahorros.</div>
     </div>
     <h3 class="titulo-calc">Tu coste de inacción</h3>
-    <p>El dinero que estás perdiendo por no haber comprado tu casa en subasta hasta hoy. Haz la cuenta con tus números. No se envía a ningún sitio: se calcula y se guarda solo en tu dispositivo.</p>
+    <p>El dinero que estás perdiendo por no haber comprado tu casa en subasta hasta hoy. Haz la cuenta con tus números. Si te apuntas al taller, guardamos esta cifra con tus datos para recordártela en tus emails.</p>
     <div class="calculadora">
       <div class="campos-calc">
         <label>Alquiler al mes (€)<input id="alquiler" type="number" inputmode="numeric" min="0" step="10" placeholder="Ej.: 750"></label>
@@ -250,7 +250,7 @@
     <p class="error" id="error-whatsapp" hidden>Escribe tu número de WhatsApp (solo cifras).</p>
     <label class="casilla"><input type="checkbox" id="privacidad" name="PRIVACIDAD" required> <span>He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span></label>
     <p class="error" id="error-privacidad" hidden>Necesito que aceptes la política de privacidad para enviarte el taller.</p>
-    <label class="casilla"><input type="checkbox" name="OPT_IN"> <span><b>Quiero recibir los emails del taller</b>: consejos para conseguir mi hogar en subasta, novedades y ofertas de Tu Hogar en Subastas, por email o WhatsApp. (Opcional)</span></label>
+    <label class="casilla"><input type="checkbox" name="OPT_IN"> <span><b>Quiero recibir los emails del taller:</b> <small>consejos para conseguir mi hogar en subasta, novedades y ofertas de Tu Hogar en Subastas, por email o WhatsApp. (Opcional)</small></span></label>
     <!-- Origen de la visita (UTM). Se rellenan solos; irán a Brevo cuando se conecte. -->
     <input type="hidden" name="UTM_SOURCE"><input type="hidden" name="UTM_MEDIUM"><input type="hidden" name="UTM_CAMPAIGN"><input type="hidden" name="UTM_CONTENT">
     <button class="boton boton-ancho" type="submit">Ver el taller ahora</button>
@@ -284,7 +284,7 @@
     const r = document.getElementById('resultado-calc');
     if (!(a > 0) || !(y > 0)) { r.textContent = 'Escribe tus números y verás el resultado.'; return; }
     r.innerHTML = '<span class="cifra-calc">' + fmt(a * 12 * y) + ' €</span>perdidos en alquiler en ' + fmt(y) + (y === 1 ? ' año' : ' años') + ' por no haber comprado tu casa en subasta.';
-    // Se queda solo en esta pestaña del navegador, para recordárselo en la página del vídeo. No se envía.
+    // Se guarda en este navegador para la página del vídeo y, si se apunta, se envía a Brevo con su registro.
     try { localStorage.setItem('calc', JSON.stringify({ total: a * 12 * y, mes: a })); } catch (_) {}
   }
   ['alquiler', 'anios'].forEach(id => document.getElementById(id).addEventListener('input', calcular));
@@ -329,6 +329,8 @@
     datos.append('SMS', prefijo + tel.replace(/^0+/, ''));
     datos.append('email_address_check', '');
     datos.append('locale', 'es');
+    // Si usó la calculadora, se envía su cifra para recordársela en el Email 1 (ALQUILER_TOTAL y ALQUILER_MES).
+    try { const c = JSON.parse(localStorage.getItem('calc') || 'null'); if (c && c.total > 0 && c.mes > 0) { const f = v => Math.round(v).toLocaleString('es-ES'); datos.append('ALQUILER_TOTAL', f(c.total)); datos.append('ALQUILER_MES', f(c.mes)); } } catch (_) {}
     const destino = form.OPT_IN.checked ? BREVO.novedades : BREVO.todos;
     try {
       const r = await fetch(destino + '?isAjax=1', { method: 'POST', body: datos });
