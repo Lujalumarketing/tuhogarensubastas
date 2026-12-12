@@ -240,14 +240,14 @@
     <label for="email">Email</label>
     <input id="email" name="EMAIL" type="email" autocomplete="email" inputmode="email" placeholder="tu@email.com" required>
     <p class="error" id="error-email" hidden>Revisa tu email: parece que falta algo.</p>
-    <label for="whatsapp">WhatsApp</label>
+    <label for="whatsapp">WhatsApp <small>(opcional)</small></label>
     <div class="telefono">
       <select id="prefijo" aria-label="Prefijo del país">
         <option value="+34" selected>🇪🇸 +34</option><option value="+351">🇵🇹 +351</option><option value="+33">🇫🇷 +33</option><option value="+49">🇩🇪 +49</option><option value="+44">🇬🇧 +44</option><option value="+39">🇮🇹 +39</option><option value="+41">🇨🇭 +41</option><option value="+52">🇲🇽 +52</option><option value="+54">🇦🇷 +54</option><option value="+57">🇨🇴 +57</option>
       </select>
-      <input id="whatsapp" name="SMS" type="tel" autocomplete="tel-national" placeholder="600 000 000" required>
+      <input id="whatsapp" name="SMS" type="tel" autocomplete="tel-national" placeholder="600 000 000">
     </div>
-    <p class="error" id="error-whatsapp" hidden>Escribe tu número de WhatsApp (solo cifras).</p>
+    <p class="error" id="error-whatsapp" hidden>Revisa el número de WhatsApp (solo cifras) o déjalo en blanco.</p>
     <label class="casilla"><input type="checkbox" id="privacidad" name="PRIVACIDAD" required> <span>He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span></label>
     <p class="error" id="error-privacidad" hidden>Necesito que aceptes la política de privacidad para enviarte el taller.</p>
     <label class="casilla"><input type="checkbox" name="OPT_IN"> <span><b>Quiero recibir los emails del taller:</b> <small>consejos para conseguir mi hogar en subasta, novedades y ofertas de Tu Hogar en Subastas, por email o WhatsApp. (Opcional)</small></span></label>
@@ -317,7 +317,7 @@
     const nombre = document.getElementById('nombre').value.trim();
     const email = document.getElementById('email').value.trim();
     const tel = document.getElementById('whatsapp').value.replace(/[\s().-]/g, '');
-    const ok = [marca('nombre', nombre.length > 1), marca('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)), marca('whatsapp', /^\d{6,14}$/.test(tel)), marca('privacidad', document.getElementById('privacidad').checked)].every(Boolean);
+    const ok = [marca('nombre', nombre.length > 1), marca('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)), marca('whatsapp', tel === '' || /^\d{6,14}$/.test(tel)), marca('privacidad', document.getElementById('privacidad').checked)].every(Boolean);
     if (!ok) { form.querySelector('[aria-invalid=true]')?.focus(); return; }
     enviando = true;
     const boton = form.querySelector('[type=submit]'); boton.disabled = true; boton.textContent = 'Un momento…';
@@ -326,7 +326,7 @@
     const datos = new FormData();
     datos.append('NOMBRE', nombre);
     datos.append('EMAIL', email);
-    datos.append('SMS', prefijo + tel.replace(/^0+/, ''));
+    if (tel) datos.append('SMS', prefijo + tel.replace(/^0+/, ''));
     datos.append('email_address_check', '');
     datos.append('locale', 'es');
     // Si usó la calculadora, se envía su cifra para recordársela en el Email 1 (ALQUILER_TOTAL y ALQUILER_MES).
@@ -345,5 +345,6 @@
     location.href = 'taller-video.html';
   });
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
