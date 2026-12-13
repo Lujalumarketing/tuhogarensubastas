@@ -225,3 +225,24 @@ h1,h2,h3,.antetitulo{text-wrap:balance}
   .boton{font-size:14px;letter-spacing:.01em;padding:16px 18px}
   .cta-fijo .boton{font-size:14px;padding:13px 16px}
 }
+
+/* 14/12/2026 · Más registros: promesa arriba, botón tras la calculadora y página más corta en móvil */
+.promesa-checklist{margin:16px 0 0;padding:10px 14px;border-left:4px solid var(--dorado);background:#FBF6EC;border-radius:8px;font-size:15px;color:var(--titulo)}
+.ir-calc{display:inline-block;margin:14px 0 0;font:600 15px Inter,sans-serif;color:var(--corporativo);text-decoration:none;border-bottom:1.5px dashed currentColor}
+#calculadora{scroll-margin-top:20px}
+.tras-resultado{margin:14px 0 4px;text-align:center}
+.tras-resultado p{margin:0 0 12px;font-size:16px;color:var(--titulo)}
+@media (max-width:700px){
+  .dolores{grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+  .dolor{padding:12px;font-size:14px}
+  .aprendes{gap:10px;margin:20px 0}
+  .aprendes li{font-size:0;padding:14px 14px 14px 56px}
+  .aprendes li b{font-size:16px;margin:0}
+  .aprendes li::before{top:11px}
+  .camino,.datos-autor,.app-destacada p{display:none}
+  .cifras{grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+  .cifra{padding:12px}
+  .cifra h3{font-size:15px}
+  .cifra p{font-size:13px}
+  .cifra .etq{font-size:10px;letter-spacing:.06em}
+}

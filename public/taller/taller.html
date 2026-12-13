@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/casa.jpg">
 <link rel="icon" type="image/png" href="img/logo-simbolo.png">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=20261214">
 </head>
 <body>
 <!-- BORRADOR v2 (01/12/2026) · Redactado con ayuda de IA (Claude) a partir de los textos de Javier. La v1 está en Embudo/landing_v1_original/. -->
@@ -33,6 +33,8 @@
       <h1>Descubre cómo conseguir <span class="resalte">tu propia vivienda</span> a través de subastas públicas, aunque empieces desde cero</h1>
       <p class="subtitulo">Aprende dónde encontrar viviendas fuera del mercado tradicional, qué riesgos revisar antes de pujar y cómo dar tus primeros pasos con más seguridad.</p>
       <ul class="sin-friccion"><li>100 % gratuito</li><li>Sin experiencia previa</li><li>Online, cuando quieras</li></ul>
+      <p class="promesa-checklist">🎁 Al final del taller te llevas mi checklist <b>«No pujes sin esto»</b>, el mismo que usé antes de pujar por mi casa.</p>
+      <a class="ir-calc" href="#calculadora">↓ Antes de empezar, haz esta cuenta con tus números</a>
       <div class="autor-heroe"><img src="img/javier.webp" alt="" width="48" height="48"><span><b>Javier Martínez</b>Fundador de Tu Hogar en Subastas</span></div>
     </div>
     <figure class="heroe-foto">
@@ -53,7 +55,7 @@
       <div class="dolor"><b>Una hipoteca de 30 años</b>parece la única salida, y aun así no llegas.</div>
       <div class="dolor"><b>Ahorras cada mes</b>y la vivienda sube más rápido que tus ahorros.</div>
     </div>
-    <h3 class="titulo-calc">Tu coste de inacción</h3>
+    <h3 class="titulo-calc" id="calculadora">Tu coste de inacción</h3>
     <p>El dinero que estás perdiendo por no haber comprado tu casa en subasta hasta hoy. Haz la cuenta con tus números. Si te apuntas al taller, guardamos esta cifra con tus datos para recordártela en tus emails.</p>
     <div class="calculadora">
       <div class="campos-calc">
@@ -62,6 +64,10 @@
       </div>
       <p id="resultado-calc" class="resultado-calc" aria-live="polite">Escribe tus números y verás el resultado.</p>
       <p class="nota">Solo cuenta el alquiler, sin subidas ni mudanzas.</p>
+      <div class="tras-resultado" id="tras-resultado" hidden>
+        <p>En 15 minutos te enseño cómo conseguí mi casa en una subasta y qué revisar antes de pujar.</p>
+        <button class="boton boton-ancho abrir-form" data-origen="resultado">Ver el taller gratis</button>
+      </div>
     </div>
     <p class="frase-grande">¿Quieres seguir perdiendo más dinero?</p>
     <button class="boton abrir-form" data-origen="calculadora">Quiero acceder al taller gratuito</button>
@@ -226,7 +232,7 @@
   </div>
 </footer>
 
-<div class="cta-fijo" id="cta-fijo" aria-hidden="true"><button class="boton abrir-form" data-origen="fijo" tabindex="-1">Quiero acceder al taller gratuito</button></div>
+<div class="cta-fijo" id="cta-fijo" aria-hidden="true"><button class="boton abrir-form" data-origen="fijo" tabindex="-1">Ver el taller gratis · 15 min</button></div>
 
 <!-- Ventana del formulario -->
 <dialog id="ventana" aria-labelledby="titulo-ventana">
@@ -282,7 +288,10 @@
   function calcular() {
     const a = parseFloat(document.getElementById('alquiler').value), y = parseFloat(document.getElementById('anios').value);
     const r = document.getElementById('resultado-calc');
-    if (!(a > 0) || !(y > 0)) { r.textContent = 'Escribe tus números y verás el resultado.'; return; }
+    const tras = document.getElementById('tras-resultado');
+    if (!(a > 0) || !(y > 0)) { r.textContent = 'Escribe tus números y verás el resultado.'; tras.hidden = true; return; }
+    tras.hidden = false;
+    document.dispatchEvent(new Event('calc-hecha'));
     r.innerHTML = '<span class="cifra-calc">' + fmt(a * 12 * y) + ' €</span>perdidos en alquiler en ' + fmt(y) + (y === 1 ? ' año' : ' años') + ' por no haber comprado tu casa en subasta.';
     // Se guarda en este navegador para la página del vídeo y, si se apunta, se envía a Brevo con su registro.
     try { localStorage.setItem('calc', JSON.stringify({ total: a * 12 * y, mes: a })); } catch (_) {}
@@ -292,10 +301,12 @@
   // Botón fijo en móvil: aparece al llegar al botón de la calculadora y se oculta en el cierre.
   const fijo = document.getElementById('cta-fijo');
   if ('IntersectionObserver' in window) {
-    let pasadoCalc = false, cierreVisible = false;
-    const pinta = () => { const on = pasadoCalc && !cierreVisible; fijo.classList.toggle('visible', on); fijo.setAttribute('aria-hidden', on ? 'false' : 'true'); fijo.querySelector('button').tabIndex = on ? 0 : -1; };
+    let pasadoCalc = false, cierreVisible = false, calcHecha = false, trasVisible = false;
+    document.addEventListener('calc-hecha', () => { calcHecha = true; pinta(); });
+    const pinta = () => { const on = (pasadoCalc || calcHecha) && !cierreVisible && !trasVisible; fijo.classList.toggle('visible', on); fijo.setAttribute('aria-hidden', on ? 'false' : 'true'); fijo.querySelector('button').tabIndex = on ? 0 : -1; };
     new IntersectionObserver(([e]) => { pasadoCalc = e.isIntersecting || e.boundingClientRect.top < 0; pinta(); }).observe(document.querySelector('[data-origen="calculadora"]'));
     new IntersectionObserver(([e]) => { cierreVisible = e.isIntersecting; pinta(); }).observe(document.getElementById('cierre'));
+    new IntersectionObserver(([e]) => { trasVisible = e.isIntersecting; pinta(); }).observe(document.getElementById('tras-resultado'));
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
     document.querySelectorAll('.aparece').forEach(el => io.observe(el));
   } else {
